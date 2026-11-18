@@ -119,8 +119,8 @@ const OfficerProfilePage = () => {
       address="54, Alabi Oyo street Bucknor, Ejigbo, Lagos State, Nigeria"
       intake="2024"
       recruitmentDetails={{
-        SerialNo: "NACC/OC/FSTCY/24/B/00",
-        Batch: "2023 Bravo",
+        SerialNo: "NACC/OC/FSTCY/24/B/003",
+        Batch: "2024 Bravo",
         Platoon: "Bravo Platoon",
         Department: "Cadet Police",
         Instructor: "CDT MAJ Adanu Ellen",
@@ -147,7 +147,7 @@ const OfficerProfilePage = () => {
         },
       ]}
       achievements={[
-        " ",
+        "Most Packard and regimented CP of the year (2025) ",
         
       ]}
     />
