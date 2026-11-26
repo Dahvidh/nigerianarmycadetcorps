@@ -119,8 +119,8 @@ const OfficerProfilePage = () => {
       address="10, Ologun street by Awonusi junction, Ijegun, Lagos State, Nigeria"
       intake="2016"
       recruitmentDetails={{
-        SerialNo: "NACC/OC/FSTCY/16/A/006",
-        Batch: "2016 Alpha",
+        SerialNo: "NACC/16/006",
+        Coy: "Oscar Company",
         Platoon: "Platoon 1",
         Unit: "Cadet Special Forces",
         Instructor: "RTD. CDT MAJ Daniel Chima",
