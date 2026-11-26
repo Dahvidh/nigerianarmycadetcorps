@@ -112,9 +112,9 @@ const OfficerProfilePage = () => {
       address="43, Bayo Enitan Street, Alagbado, Lagos State, Nigeria"
       intake="2025"
       recruitmentDetails={{
-        SerialNo: "NACC/OC/FSTCY/25/B/010",
-        Batch: "2025 Bravo",
-        Platoon: "Platoon 3",
+        SerialNo: "NACC/25/010",
+        Coy: "Oscar Company",
+        Platoon: "Charlie Platoon",
         Unit: "Drill Instructor",
         Instructor: "Cdt. SSgt. Chinedu Simon",
         "Recruitment Date": "2025-04-15",
