@@ -114,7 +114,7 @@ const OfficerProfilePage = () => {
     <VerifiedOfficerProfile
       name=" Lawrence I. Ononammadu"
       photo="/assets/Ononammadu.jpeg"
-      rank="Cadet Lance Corporal"
+      rank="Cadet Staff Sergeant"
       dob="10-08-2006"
       address="54, Alabi Oyo street Bucknor, Ejigbo, Lagos State, Nigeria"
       intake="2024"
