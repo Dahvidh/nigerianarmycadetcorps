@@ -10,12 +10,14 @@
 1. In Firebase Console, open Authentication > Sign-in method and enable Email/Password.
 2. Create each administrator account under Authentication > Users. Do not create a public administrator signup page.
 3. Copy the administrator user's UID. In Firestore, create a document in the admins collection whose document ID is exactly that UID. Set role to the string administrator and active to the boolean true. An optional displayName field may also be included.
-4. Deploy the repository's firestore.rules to Firebase project nacc-ad395. Until these rules are deployed, the new workspace cannot read or write personnel records.
+4. In Firestore > Rules, publish the repository's firestore.rules contents. The rules preserve existing officer self-registration/read access while restricting personnel records to active administrators. The rules file is also configured in firebase.json for CLI deployment to project nacc-ad395.
 5. Sign in at /admin/signin.
 
 ## Firestore data model
-Personnel records are stored in personnel. Each record includes personal identity, recruitment, service, education, training, conduct, commendations, property, document metadata and administrative remarks. History fields are JSON arrays of objects.
-Audit events are stored in personnelAudit. Rules permit administrators to create and read audit events but not update or delete them.
+- officers: existing self-registration records. A signed-in user can create and read only their own document; client updates and deletes are denied by these rules.
+- personnel: restricted records for officers, cadets and instructors. Each record includes personal identity, recruitment, service, education, training, conduct, commendations, property, document metadata and administrative remarks. History fields are JSON arrays of objects.
+- personnelAudit: administrators can create and read audit events but cannot update or delete them.
+- admins: administrator role documents, provisioned only through a trusted Firebase Console/operator process.
 
 ## Security and rollout
 - Do not store passwords, detailed diagnoses, biometrics or unnecessary sensitive information in personnel records.
