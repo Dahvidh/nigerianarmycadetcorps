@@ -114,7 +114,7 @@ const OfficerProfilePage = () => {
       intake="2022"
       state="Bauchi State"
       recruitmentDetails={{
-        SerialNo: "NACC/22/010",
+        SerialNo: "NACC/22/008",
         Coy: "Oscar Company",
         Platoon: "Charlie Platoon",
         Unit: "Drill Instructor",
