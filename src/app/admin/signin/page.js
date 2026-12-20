@@ -1,84 +1,11 @@
 "use client";
-import { useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
-
-export default function SignIn() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const router = useRouter();
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (
-      email === "admin@nigerianarmycadets.org" &&
-      password === "2025/2026regime"
-    ) {
-      console.log("Access granted to admin");
-      router.push("/admin/dashboard"); // Redirect to admin dashboard
-    } else {
-      alert("Access denied: Invalid email or password");
-    }
-  };
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-900 text-white">
-      <motion.div
-        className="bg-gray-800 p-8 rounded-2xl shadow-xl w-full max-w-md"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
-        <h2 className="text-2xl font-bold mb-6 text-center">Admin Sign In</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="email"
-            placeholder="Email"
-            className="w-full p-2 rounded bg-gray-700 text-white"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            className="w-full p-2 rounded bg-gray-700 text-white"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-          <div className="text-right">
-            <Link
-              href="/forgot-password"
-              className="text-sm text-blue-400 hover:underline"
-            >
-              Forgot Password?
-            </Link>
-          </div>
-          <button
-            type="submit"
-            className="w-full bg-green-600 hover:bg-green-700 p-2 rounded text-white font-semibold"
-          >
-            Sign In
-          </button>
-        </form>
-        <div className="my-4 text-center text-sm">or sign in with</div>
-        <div className="flex justify-center gap-4">
-          <button className="bg-blue-500 p-2 px-4 rounded text-white">
-            Google
-          </button>
-          <button className="bg-blue-800 p-2 px-4 rounded text-white">
-            Facebook
-          </button>
-        </div>
-        <div className="mt-6 text-center text-sm">
-          Don’t have an account?{" "}
-          <Link href="/signup" className="text-blue-400 hover:underline">
-            Sign Up
-          </Link>
-        </div>
-      </motion.div>
-    </div>
-  );
+import {useState} from "react";
+import {useRouter} from "next/navigation";
+import {signInWithEmailAndPassword,signOut} from "firebase/auth";
+import {doc,getDoc} from "firebase/firestore";
+import {auth,db} from "@/config/firebase";
+export default function AdminSignIn(){
+ const router=useRouter();const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [busy,setBusy]=useState(false);const [error,setError]=useState("");
+ async function submit(e){e.preventDefault();setBusy(true);setError("");try{const credential=await signInWithEmailAndPassword(auth,email.trim(),password);const snap=await getDoc(doc(db,"admins",credential.user.uid));if(!snap.exists()||snap.data().active!==true||snap.data().role!=="administrator"){await signOut(auth);throw new Error("This account is not authorised for the NACC administrative workspace.");}router.replace("/admin/personnel");}catch(err){setError(err.code?.startsWith("auth/")?"Sign-in failed. Check your email and password.":err.message||"Unable to sign in.");}finally{setBusy(false);}}
+ return <main className="grid min-h-screen place-items-center bg-[#14251e] px-5 py-10 text-white"><div className="w-full max-w-md"><p className="text-center text-xs tracking-[.25em] text-emerald-200">NIGERIAN ARMY CADET CORPS</p><div className="mt-5 rounded-2xl bg-white p-7 text-slate-900 shadow-2xl sm:p-9"><p className="text-xs font-semibold tracking-widest text-emerald-800">RESTRICTED ACCESS</p><h1 className="mt-2 text-3xl font-semibold">Administrator sign in</h1><p className="mt-2 text-sm text-slate-500">Sign in with an authorised administrator account.</p><form onSubmit={submit} className="mt-7 space-y-4"><label className="block text-sm font-medium">Administrator email<input type="email" required autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-3"/></label><label className="block text-sm font-medium">Password<input type="password" required autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-3"/></label>{error&&<p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}<button disabled={busy} className="w-full rounded-lg bg-emerald-800 p-3 font-semibold text-white disabled:opacity-50">{busy?"Verifying…":"Sign in securely"}</button></form><p className="mt-5 text-xs leading-5 text-slate-500">Access is restricted to accounts provisioned by the system administrator. Public officer verification remains separate.</p></div></div></main>;
 }
