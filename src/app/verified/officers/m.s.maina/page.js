@@ -117,7 +117,7 @@ const OfficerProfilePage = () => {
         Coy: "Oscar Company",
         Platoon: "Charlie Platoon",
         Unit: "Drill Instructor",
-        Instructor: "Cdt. SSgt. Chinedu Simon",
+        Instructor: "Cdt. Maj. Chima Daniel",
         "Recruitment Date": "2025-04-15",
         "Medical Status": "Fit",
         Status: "Active",
