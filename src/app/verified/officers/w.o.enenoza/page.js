@@ -113,7 +113,7 @@ const OfficerProfilePage = () => {
   return (
     <VerifiedOfficerProfile
       name="Cadet Williams Oluwafisayo Enezoza "
-      photo="/assets/passport.jpg"
+      photo="/assets/oe.png"
       rank="Cadet Major"
       dob="31-07-2011"
       address="10, Ologun street by Awonusi junction, Ijegun, Lagos State, Nigeria"
