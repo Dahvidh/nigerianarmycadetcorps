@@ -112,6 +112,7 @@ const OfficerProfilePage = () => {
       dob="2007-12-16"
       address="2& Myhoung barracks, Lagos State, Nigeria"
       intake="2022"
+      state="Bauchi State"
       recruitmentDetails={{
         SerialNo: "NACC/22/010",
         Coy: "Oscar Company",
