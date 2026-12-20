@@ -7,18 +7,33 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true
         && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == "administrator";
     }
+
+    // Existing officer self-registration: users can create and read only their own
+    // basic officer account. Administrative personnel dossiers remain separate.
+    match /officers/{officerId} {
+      allow create: if request.auth != null
+        && request.auth.uid == officerId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role == "officer";
+      allow read: if request.auth != null && request.auth.uid == officerId;
+      allow update, delete: if false;
+    }
+
     match /admins/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow create, update, delete: if false;
     }
+
     match /personnel/{personnelId} {
       allow read, create, update: if isActiveAdministrator();
       allow delete: if false;
     }
+
     match /personnelAudit/{auditId} {
       allow read, create: if isActiveAdministrator();
       allow update, delete: if false;
     }
+
     match /{document=**} {
       allow read, write: if false;
     }
